@@ -6,7 +6,9 @@ Currently outputs CPU usage, Load averages, Load 1m/5m and 5m/15m ratios, AMD GP
 After finishing all the stat displays, I'll focus on making it a bit more customizable with a config file.
 
 
-## Building
+## Installation
+
+### Building
 
 Make sure you have CMake >= 4.5 and preferably the latest compiler versions (GCC >= 16 or Clang >= 23), since microswaybar uses the C23 standard.
 
@@ -26,7 +28,7 @@ cmake --build build
 
 > Note: You can append `-j <number of logical cores>` to compile faster.
 
-## Installing to sway/i3-bar
+### Installing to sway/i3-bar
 
 Test that the compiled binary runs without errors by running:
 
