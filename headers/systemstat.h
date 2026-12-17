@@ -17,32 +17,20 @@
 #ifndef SYSTEMSTAT_H_
 #define SYSTEMSTAT_H_
 
+#include "types.h"
 #include <inttypes.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
-typedef struct {
-    uint64_t user;
-    uint64_t nice;
-    uint64_t system;
-    uint64_t idle;
-    uint64_t iowait;
-    uint64_t irq;
-    uint64_t softirq;
-    uint64_t steal;
-} cpu_stats_t;
-
-int16_t get_logical_cores();
-int_fast8_t read_cpu_stats(cpu_stats_t *stats, FILE *fp);
-double get_cpu_usage(const cpu_stats_t *prev, const cpu_stats_t *curr);
-int get_load_avg(double *mins1, double *mins5, double *mins15, FILE *fp,
-                 int16_t cores);
-uintmax_t get_mem_total(FILE *fp);
-uintmax_t get_mem_used(FILE *fp);
-uintmax_t get_mem_total_mib(FILE *fp);
-uintmax_t get_mem_used_mib(FILE *fp);
-int_fast8_t get_amdgpu_usage(FILE *fp);
+i16 get_logical_cores();
+int read_cpu_stats(cpu_stats *stats, FILE *fp);
+f64 get_cpu_usage(const cpu_stats *prev, const cpu_stats *curr);
+int get_load_avg(f64 *mins1, f64 *mins5, f64 *mins15, FILE *fp, i16 cores);
+umax get_mem_total(FILE *fp);
+umax get_mem_used(FILE *fp);
+umax get_mem_total_mib(FILE *fp);
+umax get_mem_used_mib(FILE *fp);
+u8f get_amdgpu_usage(FILE *fp);
 
 #endif // SYSTEMSTAT_H_

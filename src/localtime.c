@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include <time.h>
 
-int_fast8_t get_local_time(char *buf, size_t buf_size) {
+int get_local_time(char *buf, size_t buf_size) {
     if (buf == nullptr || buf_size == 0) {
         return -1;
     }
@@ -42,7 +42,7 @@ int_fast8_t get_local_time(char *buf, size_t buf_size) {
     return 0;
 }
 
-int_fast8_t get_local_time_short(char *buf, size_t buf_size) {
+int get_local_time_short(char *buf, size_t buf_size) {
     if (buf == nullptr || buf_size == 0) {
         return -1;
     }

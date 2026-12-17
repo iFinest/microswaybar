@@ -21,9 +21,10 @@
 #include "localtime.h"
 #include "out.h"
 #include "systemstat.h"
+#include "types.h"
 
-constexpr uint_fast8_t systemstat_update_interval = 3;
-constexpr uint_fast8_t mem_update_interval = 1;
+constexpr u8 systemstat_update_interval = 3;
+constexpr u8 mem_update_interval = 1;
 
 constexpr size_t time_buf_size = 64;
 
@@ -59,45 +60,45 @@ int main(void) {
 
     // variables/init
     // cores
-    int16_t cores = get_logical_cores();
+    i16 cores = get_logical_cores();
 
     // cpu
-    cpu_stats_t cpu_stats, cpu_stats_prev;
-    double cpu_usage;
-    colorhsv_t cpu_usage_color;
+    cpu_stats cpu_stats, cpu_stats_prev;
+    f64 cpu_usage;
+    colorhsv cpu_usage_color;
     char cpu_usage_hex[10];
     read_cpu_stats(&cpu_stats_prev, stat_fp);
     cpu_stats = cpu_stats_prev;
 
     // loads
-    double loads_trend_short, loads_trend_medium, loads_1min, loads_5min,
+    f64 loads_trend_short, loads_trend_medium, loads_1min, loads_5min,
         loads_15min = 0.0;
-    colorhsv_t loads_trend_short_color, loads_trend_medium_color,
+    colorhsv loads_trend_short_color, loads_trend_medium_color,
         loads_1min_color, loads_5min_color, loads_15min_color;
     char loads_trend_short_hex[10], loads_trend_medium_hex[10],
         loads_1min_hex[10], loads_5min_hex[10], loads_15min_hex[10];
     get_load_avg(&loads_1min, &loads_5min, &loads_15min, loads_fp, cores);
 
     // gpu
-    int_fast8_t gpu_usage;
-    colorhsv_t gpu_usage_color;
+    u8f gpu_usage;
+    colorhsv gpu_usage_color;
     char gpu_usage_hex[10];
     gpu_usage = get_amdgpu_usage(amdgpu_busy_percent_fp);
 
     // mem
-    uintmax_t used_mem, total_mem;
-    double mem_percent;
-    colorhsv_t used_mem_color;
+    umax used_mem, total_mem;
+    f64 mem_percent;
+    colorhsv used_mem_color;
     char used_mem_hex[10];
     total_mem = get_mem_total_mib(meminfo_fp);
     used_mem = get_mem_used_mib(meminfo_fp);
-    mem_percent = ((double)used_mem / (double)total_mem) * 100.0;
+    mem_percent = ((f64)used_mem / (f64)total_mem) * 100.0;
 
     // time
     char time_buf[time_buf_size];
     char time_short_buf[time_buf_size];
 
-    uint_fast8_t count = 9, mem_count = 9;
+    u8 count = 9, mem_count = 9;
     for (;;) {
         if (count >= systemstat_update_interval) {
             // rewind files
@@ -114,6 +115,12 @@ int main(void) {
             // load avgs and trends
             get_load_avg(&loads_1min, &loads_5min, &loads_15min, loads_fp,
                          cores);
+            if (loads_1min < 0.01)
+                loads_1min = 0.01;
+            if (loads_5min < 0.01)
+                loads_5min = 0.01;
+            if (loads_15min < 0.01)
+                loads_15min = 0.01;
             loads_trend_short = loads_1min / loads_5min;
             loads_trend_medium = loads_5min / loads_15min;
             // gpu
@@ -139,7 +146,7 @@ int main(void) {
                 loads_xmin_colorsequence_count, loads_15min / 100.0);
             get_color_from_sequence(&gpu_usage_color, gpu_colorsequence,
                                     gpu_colorsequence_count,
-                                    (double)gpu_usage / 100.0);
+                                    (f64)gpu_usage / 100.0);
 
             // set hex colors
             colorhsv_to_hexstring(cpu_usage_color, 255u, cpu_usage_hex);
@@ -158,7 +165,7 @@ int main(void) {
             rewind(meminfo_fp);
 
             used_mem = get_mem_used_mib(meminfo_fp);
-            mem_percent = ((double)used_mem / (double)total_mem) * 100.0;
+            mem_percent = ((f64)used_mem / (f64)total_mem) * 100.0;
 
             get_color_from_sequence(&used_mem_color, mem_colorsequence,
                                     mem_colorsequence_count,

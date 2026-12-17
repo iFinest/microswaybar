@@ -17,11 +17,11 @@
 #ifndef TIME_H_
 #define TIME_H_
 
-#include <stdint.h>
+#include "types.h"
 #include <stdio.h>
 #include <time.h>
 
-int_fast8_t get_local_time(char *buf, size_t buf_size);
-int_fast8_t get_local_time_short(char *buf, size_t buf_size);
+int get_local_time(char *buf, size_t buf_size);
+int get_local_time_short(char *buf, size_t buf_size);
 
 #endif // TIME_H_

@@ -17,38 +17,31 @@
 #ifndef COLOR_H_
 #define COLOR_H_
 
-#include <stdint.h>
+#include "types.h"
 #include <stdlib.h>
 
-typedef struct {
-    uint16_t hue;
-    uint8_t saturation;
-    uint8_t value;
-} colorhsv_t;
-
-typedef struct {
-    colorhsv_t colorhsv;
-    double alpha;
-} colorsequence_point_t;
-
-extern const colorsequence_point_t cpu_colorsequence[];
+extern const colorsequence_point cpu_colorsequence[];
 extern const size_t cpu_colorsequence_count;
-extern const colorsequence_point_t loads_trend_colorsequence[];
+extern const colorsequence_point loads_trend_colorsequence[];
 extern const size_t loads_trend_colorsequence_count;
-extern const colorsequence_point_t loads_xmin_colorsequence[];
+extern const colorsequence_point loads_xmin_colorsequence[];
 extern const size_t loads_xmin_colorsequence_count;
-extern const colorsequence_point_t gpu_colorsequence[];
+extern const colorsequence_point gpu_colorsequence[];
 extern const size_t gpu_colorsequence_count;
-extern const colorsequence_point_t mem_colorsequence[];
+extern const colorsequence_point mem_colorsequence[];
 extern const size_t mem_colorsequence_count;
 
-void lerp_colorhsv(colorhsv_t *new, colorhsv_t original, colorhsv_t target,
-                   double alpha);
+void lerp_colorhsv(colorhsv *new, colorhsv original, colorhsv target,
+                   f64 alpha);
 
-void get_color_from_sequence(colorhsv_t *point,
-                             const colorsequence_point_t sequence[],
-                             size_t count, double alpha);
+void get_color_from_sequence(colorhsv *point,
+                             const colorsequence_point sequence[], size_t count,
+                             f64 alpha);
 
-void colorhsv_to_hexstring(colorhsv_t c, uint8_t alpha, char out[10]);
+void colorhsv_to_colorrgb(colorhsv original, colorrgb *out);
+
+void colorrgb_to_hexstring(colorrgb original, u8 alpha, char out[10]);
+
+void colorhsv_to_hexstring(colorhsv original, u8 alpha, char out[10]);
 
 #endif // COLOR_H_

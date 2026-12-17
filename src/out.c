@@ -16,6 +16,7 @@
 
 #include "out.h"
 
+#include "types.h"
 #include <errno.h>
 #include <inttypes.h>
 #include <stddef.h>
@@ -60,13 +61,13 @@ bool write_header(void) {
            sizeof(header) - 1;
 }
 
-void update_out(double cpu, const char *cpu_color, double loads_1min,
-                const char *loads_1min_color, double loads_5min,
-                const char *loads_5min_color, double loads_15min,
-                const char *loads_15min_color, double short_loads_trend,
-                const char *short_loads_trend_color, double medium_loads_trend,
-                const char *medium_loads_trend_color, int_fast8_t gpu,
-                const char *gpu_color, uintmax_t mem, double mem_percent,
+void update_out(f64 cpu, const char *cpu_color, f64 loads_1min,
+                const char *loads_1min_color, f64 loads_5min,
+                const char *loads_5min_color, f64 loads_15min,
+                const char *loads_15min_color, f64 short_loads_trend,
+                const char *short_loads_trend_color, f64 medium_loads_trend,
+                const char *medium_loads_trend_color, u8f gpu,
+                const char *gpu_color, umax mem, f64 mem_percent,
                 const char *mem_color, const char *time_str,
                 const char *time_short_str) {
     static bool first = true;
@@ -77,11 +78,10 @@ void update_out(double cpu, const char *cpu_color, double loads_1min,
         "%s[" BLOCK_TXT("CPU ") BLOCK_COL("%.1f%% ") BLOCK_TXT("LOAD ")
             BLOCK_COL("%.2f ") BLOCK_COL("%.2f ") BLOCK_COL("%.2f ")
                 BLOCK_TXT("RATIO ") BLOCK_COL("%.2f ") BLOCK_COL("%.2f ")
-                    BLOCK_TXT("GPU ") BLOCK_COL("%" PRIdFAST8 "%% ")
-                        BLOCK_TXT("MEM ") BLOCK_COL("%" PRIdFAST32 "M ")
-                            BLOCK_COL("%.1f%%") BLOCK_TXT(
-                                "|") "{\"full_text\":\"%s\",\"short_text\":"
-                                     "\"%s\"," NOSEPARATOR_JSON "}]",
+                    BLOCK_TXT("GPU ") BLOCK_COL("%" PRIdFAST8 "%% ") BLOCK_TXT(
+                        "MEM ") BLOCK_COL("%" PRIuMAX "M ") BLOCK_COL("%.1f%%")
+                        BLOCK_TXT("|") "{\"full_text\":\"%s\",\"short_text\":"
+                                       "\"%s\"," NOSEPARATOR_JSON "}]",
         first ? "" : ",\n", cpu, cpu_color, loads_1min, loads_1min_color,
         loads_5min, loads_5min_color, loads_15min, loads_15min_color,
         short_loads_trend, short_loads_trend_color, medium_loads_trend,

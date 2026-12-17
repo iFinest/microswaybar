@@ -17,6 +17,7 @@
 #ifndef OUT_H_
 #define OUT_H_
 
+#include "types.h"
 #include <errno.h>
 #include <inttypes.h>
 #include <stddef.h>
@@ -27,13 +28,13 @@
 
 ssize_t write_all(int fd, const void *voidp_buf, size_t len);
 bool write_header(void);
-void update_out(double cpu, const char *cpu_color, double loads_1min,
-                const char *loads_1min_color, double loads_5min,
-                const char *loads_5min_color, double loads_15min,
-                const char *loads_15min_color, double short_loads_trend,
-                const char *short_loads_trend_color, double medium_loads_trend,
-                const char *medium_loads_trend_color, int_fast8_t gpu,
-                const char *gpu_color, uintmax_t mem, double mem_percent,
+void update_out(f64 cpu, const char *cpu_color, f64 loads_1min,
+                const char *loads_1min_color, f64 loads_5min,
+                const char *loads_5min_color, f64 loads_15min,
+                const char *loads_15min_color, f64 short_loads_trend,
+                const char *short_loads_trend_color, f64 medium_loads_trend,
+                const char *medium_loads_trend_color, u8f gpu,
+                const char *gpu_color, umax mem, f64 mem_percent,
                 const char *mem_color, const char *time_str,
                 const char *time_short_str);
 
