@@ -16,47 +16,54 @@
 
 #include "color.h"
 
-#include <math.h>
 #include <stdint.h>
 
-const colorsequence_point cpu_colorsequence[] = {{{120, 100, 100}, 0.0},
-                                                 {{0, 100, 100}, 1.0}};
-const size_t cpu_colorsequence_count =
-    sizeof(cpu_colorsequence) / sizeof(cpu_colorsequence[0]);
+const colorsequence_point cpu_colorsequence[] = {
+    {{180, 100, 100},  0.0},
+    {{120, 100, 100}, 0.06},
+    {  {0, 100, 100},  1.0},
+};
+const size_t cpu_colorsequence_count = sizeof(cpu_colorsequence) / sizeof(cpu_colorsequence[0]);
 
-const colorsequence_point loads_trend_colorsequence[] = {{{190, 100, 100}, 0.0},
-                                                         {{190, 25, 100}, 0.4},
-                                                         {{120, 0, 100}, 0.5},
-                                                         {{40, 22, 100}, 0.6},
-                                                         {{40, 80, 100}, 1.0}};
+const colorsequence_point loads_trend_colorsequence[] = {
+    {{200, 100, 100}, 0.0},
+    { {200, 25, 100}, 0.4},
+    {  {120, 0, 100}, 0.5},
+    {  {35, 22, 100}, 0.6},
+    {  {35, 80, 100}, 1.0},
+};
 
 const size_t loads_trend_colorsequence_count =
     sizeof(loads_trend_colorsequence) / sizeof(loads_trend_colorsequence[0]);
 
 const colorsequence_point loads_xmin_colorsequence[] = {
-    {{180, 100, 100}, 0.0}, {{120, 100, 100}, 0.14}, {{90, 60, 100}, 0.3},
-    {{40, 60, 100}, 0.5},   {{30, 100, 100}, 0.8},   {{0, 100, 100}, 1.0}};
+    {{180, 100, 100},  0.0},
+    {{120, 100, 100}, 0.12},
+    {  {0, 100, 100},  1.0},
+};
 
 const size_t loads_xmin_colorsequence_count =
     sizeof(loads_xmin_colorsequence) / sizeof(loads_xmin_colorsequence[0]);
 
-const colorsequence_point gpu_colorsequence[] = {{{120, 100, 100}, 0.0},
-                                                 {{0, 100, 100}, 1.0}};
+const colorsequence_point gpu_colorsequence[] = {
+    {{180, 100, 100},  0.0},
+    {{120, 100, 100}, 0.06},
+    {  {0, 100, 100},  1.0},
+};
 
-const size_t gpu_colorsequence_count =
-    sizeof(gpu_colorsequence) / sizeof(gpu_colorsequence[0]);
+const size_t gpu_colorsequence_count = sizeof(gpu_colorsequence) / sizeof(gpu_colorsequence[0]);
 
-const colorsequence_point mem_colorsequence[] = {{{0, 0, 100}, 0.0},
-                                                 {{0, 0, 100}, 0.5},
-                                                 {{40, 60, 100}, 0.75},
-                                                 {{20, 100, 100}, 0.95},
-                                                 {{0, 100, 100}, 1.0}};
+const colorsequence_point mem_colorsequence[] = {
+    {   {0, 0, 100},  0.0},
+    {   {0, 0, 100},  0.5},
+    { {40, 60, 100},  0.8},
+    {{20, 100, 100}, 0.95},
+    { {0, 100, 100},  1.0},
+};
 
-const size_t mem_colorsequence_count =
-    sizeof(mem_colorsequence) / sizeof(mem_colorsequence[0]);
+const size_t mem_colorsequence_count = sizeof(mem_colorsequence) / sizeof(mem_colorsequence[0]);
 
-void lerp_colorhsv(colorhsv *new, colorhsv original, colorhsv target,
-                   f64 alpha) {
+void lerp_colorhsv(colorhsv *new, colorhsv original, colorhsv target, f64 alpha) {
     if (alpha < 0.0)
         alpha = 0.0;
     if (alpha > 1.0)
@@ -66,17 +73,12 @@ void lerp_colorhsv(colorhsv *new, colorhsv original, colorhsv target,
 
     new->hue = (u16)(((i32)original.hue + (i32)(delta * alpha) + 360) % 360);
 
-    new->saturation =
-        (u8)(original.saturation +
-             ((f64)target.saturation - original.saturation) * alpha);
+    new->saturation = (u8)(original.saturation + ((f64)target.saturation - original.saturation) * alpha);
 
-    new->value =
-        (u8)(original.value + ((f64)target.value - original.value) * alpha);
+    new->value = (u8)(original.value + ((f64)target.value - original.value) * alpha);
 }
 
-void get_color_from_sequence(colorhsv *point,
-                             const colorsequence_point sequence[], size_t count,
-                             f64 alpha) {
+void get_color_from_sequence(colorhsv *point, const colorsequence_point sequence[], size_t count, f64 alpha) {
     if (!point || !sequence || count == 0)
         return;
 
@@ -93,7 +95,7 @@ void get_color_from_sequence(colorhsv *point,
     for (size_t i = 1; i < count; ++i) {
         if (alpha <= sequence[i].alpha) {
             const colorsequence_point *from = &sequence[i - 1];
-            const colorsequence_point *to = &sequence[i];
+            const colorsequence_point *to   = &sequence[i];
 
             f64 t = (alpha - from->alpha) / (to->alpha - from->alpha);
 
@@ -103,7 +105,9 @@ void get_color_from_sequence(colorhsv *point,
     }
 }
 
-static inline char hex_digit(u8 v) { return v < 10 ? '0' + v : 'a' + (v - 10); }
+static inline char hex_digit(u8 v) {
+    return v < 10 ? '0' + v : 'a' + (v - 10);
+}
 
 void colorhsv_to_colorrgb(colorhsv c, colorrgb *out) {
     u8 r, g, b;
@@ -122,16 +126,16 @@ void colorhsv_to_colorrgb(colorhsv c, colorrgb *out) {
             h %= 360;
 
         u32 region = h / 60u;
-        u32 rem = h - region * 60u;
+        u32 rem    = h - region * 60u;
         u32 rem255 = (rem * 255u) / 60u;
 
         u32 v = ((u32)c.value * 255u + 50u) / 100u;
         u32 s = ((u32)c.saturation * 255u + 50u) / 100u;
 
-        u32 vs = v * s;          // reuse
-        u32 p = v - (vs / 255u); // v*(255-s)/255 == v - v*s/255
-        u32 q = v - (vs * rem255) / (255u * 255u);
-        u32 t = v - (vs * (255u - rem255)) / (255u * 255u);
+        u32 vs = v * s;           // reuse
+        u32 p  = v - (vs / 255u); // v*(255-s)/255 == v - v*s/255
+        u32 q  = v - (vs * rem255) / (255u * 255u);
+        u32 t  = v - (vs * (255u - rem255)) / (255u * 255u);
 
         switch (region) {
         case 0:

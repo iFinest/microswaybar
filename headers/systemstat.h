@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // systemstat.h - microswaybar
 // Copyright (C) 2026 iFinest
 //
@@ -18,19 +19,20 @@
 #define SYSTEMSTAT_H_
 
 #include "types.h"
+
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
-i16 get_logical_cores();
-int read_cpu_stats(cpu_stats *stats, FILE *fp);
-f64 get_cpu_usage(const cpu_stats *prev, const cpu_stats *curr);
-int get_load_avg(f64 *mins1, f64 *mins5, f64 *mins15, FILE *fp, i16 cores);
+i16  get_logical_cores();
+int  read_cpu_stats(cpu_stats *stats, FILE *fp);
+f64  get_cpu_usage(const cpu_stats *prev, const cpu_stats *curr);
+int  get_load_avg(f64 *mins1, f64 *mins5, f64 *mins15, FILE *fp, i16 cores);
 umax get_mem_total(FILE *fp);
 umax get_mem_used(FILE *fp);
 umax get_mem_total_mib(FILE *fp);
 umax get_mem_used_mib(FILE *fp);
-u8f get_amdgpu_usage(FILE *fp);
+i8f  get_amdgpu_usage(FILE *fp);
 
 #endif // SYSTEMSTAT_H_

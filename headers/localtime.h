@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // localtime.h - microswaybar
 // Copyright (C) 2026 iFinest
 //
@@ -18,6 +19,7 @@
 #define TIME_H_
 
 #include "types.h"
+
 #include <stdio.h>
 #include <time.h>
 
