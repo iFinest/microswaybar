@@ -27,3 +27,11 @@ A ratio > 1.0 indicates a growing load average
 A ratio = 1.0 indicates a steady load average
 A ratio < 1.0 indicates a decreasing load average
 
+### GPU (AMD only, for now)
+
+This is a percentage from 0-100% that displays the GPU usage.
+
+### MEM (Memory, RAM)
+
+Displayed in percentage (0-100%) and an absolute value in MiB.
+
