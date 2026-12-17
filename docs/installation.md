@@ -31,7 +31,7 @@ build/microswaybar
 If it starts outputting a JSON stream, you can use it in your sway-bar.
 
 To do so, either move the binary (`.../build/microswaybar`) to a directory recognized by `$PATH`.
-> Note: You can also or add the binary itself to `$PATH`, although it's not recommended. You can also move the `.../build/microswaybar` binary to a directory and call it from there with an absolute path like `~/some/directory/microswaybar`.
+> Note: You can also move the `.../build/microswaybar` binary to a directory and call it from there with an absolute path like `~/some/directory/microswaybar`.
 
 After adding to `$PATH`, add the following line in your sway-bar config:
 
