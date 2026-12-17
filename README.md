@@ -13,6 +13,8 @@ Currently creating all the modules and features needed,
 after finishing them, I will focus on configuration.
 
 Building/installation and other documentation can be found here:
+
 [Installation](docs/installation.md)
+
 [Displayed system stats](docs/systemstats.md)
 
