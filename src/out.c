@@ -75,10 +75,10 @@ void update_out(f64 cpu, const char *cpu_color, f64 loads_1min,
 
     int len = snprintf(
         buf, sizeof(buf),
-        "%s[" BLOCK_TXT("CPU ") BLOCK_COL("%.1f%% ") BLOCK_TXT("LOAD ")
-            BLOCK_COL("%.2f ") BLOCK_COL("%.2f ") BLOCK_COL("%.2f ")
-                BLOCK_TXT("RATIO ") BLOCK_COL("%.2f ") BLOCK_COL("%.2f ")
-                    BLOCK_TXT("GPU ") BLOCK_COL("%" PRIdFAST8 "%% ") BLOCK_TXT(
+        "%s[" BLOCK_TXT("CPU ") BLOCK_COL("%.1f%% ") BLOCK_TXT("LOAD Avgs ")
+            BLOCK_COL("%.2f%% ") BLOCK_COL("%.2f%% ") BLOCK_COL("%.2f%% ")
+                BLOCK_TXT("Ratios ") BLOCK_COL("%.2f ") BLOCK_COL("%.2f ")
+                    BLOCK_TXT("GPU ") BLOCK_COL("%" PRIuFAST8 "%% ") BLOCK_TXT(
                         "MEM ") BLOCK_COL("%" PRIuMAX "M ") BLOCK_COL("%.1f%%")
                         BLOCK_TXT("|") "{\"full_text\":\"%s\",\"short_text\":"
                                        "\"%s\"," NOSEPARATOR_JSON "}]",

@@ -24,14 +24,17 @@ const colorsequence_point cpu_colorsequence[] = {{{120, 100, 100}, 0.0},
 const size_t cpu_colorsequence_count =
     sizeof(cpu_colorsequence) / sizeof(cpu_colorsequence[0]);
 
-const colorsequence_point loads_trend_colorsequence[] = {
-    {{190, 100, 100}, 0.0}, {{120, 10, 100}, 0.5}, {{40, 70, 100}, 1.0}};
+const colorsequence_point loads_trend_colorsequence[] = {{{190, 100, 100}, 0.0},
+                                                         {{190, 25, 100}, 0.4},
+                                                         {{120, 0, 100}, 0.5},
+                                                         {{40, 22, 100}, 0.6},
+                                                         {{40, 80, 100}, 1.0}};
 
 const size_t loads_trend_colorsequence_count =
     sizeof(loads_trend_colorsequence) / sizeof(loads_trend_colorsequence[0]);
 
 const colorsequence_point loads_xmin_colorsequence[] = {
-    {{180, 100, 100}, 0.0}, {{120, 100, 100}, 0.17}, {{90, 60, 100}, 0.3},
+    {{180, 100, 100}, 0.0}, {{120, 100, 100}, 0.14}, {{90, 60, 100}, 0.3},
     {{40, 60, 100}, 0.5},   {{30, 100, 100}, 0.8},   {{0, 100, 100}, 1.0}};
 
 const size_t loads_xmin_colorsequence_count =
@@ -44,6 +47,7 @@ const size_t gpu_colorsequence_count =
     sizeof(gpu_colorsequence) / sizeof(gpu_colorsequence[0]);
 
 const colorsequence_point mem_colorsequence[] = {{{0, 0, 100}, 0.0},
+                                                 {{0, 0, 100}, 0.5},
                                                  {{40, 60, 100}, 0.75},
                                                  {{20, 100, 100}, 0.95},
                                                  {{0, 100, 100}, 1.0}};
