@@ -69,7 +69,7 @@ void update_out(f64 cpu, const char *cpu_color, f64 loads_1min, const char *load
     char        buf[2048];
 
     int len = snprintf(buf, sizeof(buf),
-                       "%s[" BLOCK_TXT("|DSK ")                                  // disk
+                       "%s["                                                     // start
                        BLOCK_TXT("|CPU ") BLOCK_COL("%.1f%%")                    // cpu
                        BLOCK_TXT("|LOAD Avgs ")                                  // load label
                        BLOCK_COL("%.3f ") BLOCK_COL("%.3f ") BLOCK_COL("%.3f ")  // avgs
